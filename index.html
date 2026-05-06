@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Siomay Lava Lab — Meledak di Mulut, Viral di Feed</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --hitam:#0a0a0a;--hitam2:#111111;--hitam3:#1a1a1a;
+  --neon:#f5e642;--neon2:#ffe000;--neon3:#fff176;
+  --oranye:#ff6b1a;--oranye2:#ff8c42;
+  --merah:#e63946;--putih:#ffffff;
+  --muted:#888888;--muted2:#555;
+  --border:rgba(245,230,66,0.15);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--hitam);color:var(--putih);overflow-x:hidden}
+
+/* NOISE OVERLAY */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity:0.4;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(10,10,10,0.92);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:0 60px;height:66px;display:flex;align-items:center;justify-content:space-between;
+}
+.nav-logo{
+  font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:2px;
+  color:var(--neon);text-shadow:0 0 20px rgba(245,230,66,0.5);
+}
+.nav-logo span{color:#fff;opacity:0.4}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{font-size:13px;font-weight:600;color:rgba(255,255,255,0.5);text-decoration:none;letter-spacing:0.5px;transition:color .2s}
+.nav-links a:hover{color:var(--neon)}
+.nav-cta{
+  background:var(--neon);color:var(--hitam);font-weight:800;font-size:13px;
+  padding:10px 22px;border-radius:100px;text-decoration:none;transition:all .2s;letter-spacing:0.3px;
+}
+.nav-cta:hover{background:var(--neon2);box-shadow:0 0 20px rgba(245,230,66,0.4);transform:translateY(-1px)}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  background:var(--hitam);position:relative;overflow:hidden;padding:100px 60px 60px;
+}
+.hero-bg-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(245,230,66,0.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(245,230,66,0.04) 1px,transparent 1px);
+  background-size:48px 48px;
+}
+.hero-glow{
+  position:absolute;top:-200px;right:-100px;width:800px;height:800px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(245,230,66,0.08) 0%,transparent 65%);
+  pointer-events:none;
+}
+.hero-glow2{
+  position:absolute;bottom:-300px;left:-200px;width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(255,107,26,0.07) 0%,transparent 65%);
+  pointer-events:none;
+}
+.hero-inner{position:relative;z-index:1;max-width:640px}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(245,230,66,0.08);border:1px solid rgba(245,230,66,0.25);
+  border-radius:6px;padding:8px 16px;margin-bottom:30px;
+  font-size:11px;font-weight:800;color:var(--neon);letter-spacing:2px;text-transform:uppercase;
+  animation:fadeUp .6s ease both;
+}
+.fire-ico{animation:wobble .4s infinite alternate;display:inline-block}
+@keyframes wobble{from{transform:rotate(-8deg) scale(1)}to{transform:rotate(8deg) scale(1.1)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+.hero h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(72px,9vw,130px);line-height:0.9;letter-spacing:2px;
+  color:#fff;animation:fadeUp .6s .1s ease both;margin-bottom:10px;
+}
+.hero h1 .neon{
+  color:var(--neon);
+  text-shadow:0 0 40px rgba(245,230,66,0.6),0 0 80px rgba(245,230,66,0.3);
+}
+.hero h1 .stroke{
+  -webkit-text-stroke:2px var(--neon);color:transparent;
+}
+.hero-tagline{
+  font-size:17px;font-weight:400;color:rgba(255,255,255,0.55);
+  line-height:1.7;margin-bottom:38px;animation:fadeUp .6s .2s ease both;
+}
+.hero-tagline strong{color:#fff;font-weight:700}
+.hero-actions{display:flex;gap:14px;animation:fadeUp .6s .3s ease both;flex-wrap:wrap}
+.btn-primary{
+  background:var(--neon);color:var(--hitam);font-weight:800;font-size:14px;
+  padding:15px 30px;border-radius:8px;text-decoration:none;transition:all .25s;
+  border:none;cursor:pointer;font-family:inherit;letter-spacing:0.3px;
+  box-shadow:0 0 0 rgba(245,230,66,0);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(245,230,66,0.35)}
+.btn-ghost{
+  background:transparent;color:rgba(255,255,255,0.7);font-weight:600;font-size:14px;
+  padding:14px 28px;border-radius:8px;text-decoration:none;transition:all .25s;
+  border:1px solid rgba(255,255,255,0.15);
+}
+.btn-ghost:hover{border-color:var(--neon);color:var(--neon)}
+
+.hero-right{
+  position:absolute;right:0;top:0;bottom:0;width:48%;
+  display:flex;align-items:center;justify-content:center;
+  animation:fadeIn .8s .3s ease both;opacity:0;
+}
+.hero-visual{position:relative;width:460px;height:460px}
+.big-emoji{
+  font-size:220px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  filter:drop-shadow(0 0 40px rgba(245,230,66,0.3)) drop-shadow(0 20px 60px rgba(0,0,0,0.8));
+  animation:float 5s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translate(-50%,-50%) translateY(0)}50%{transform:translate(-50%,-50%) translateY(-18px)}}
+.orbit{position:absolute;inset:0;animation:spin 14s linear infinite}
+.orbit-item{position:absolute;font-size:40px;filter:drop-shadow(0 4px 12px rgba(0,0,0,0.5))}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.ring1{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:320px;height:320px;border-radius:50%;
+  border:1px solid rgba(245,230,66,0.15);
+}
+.ring2{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:420px;height:420px;border-radius:50%;
+  border:1px dashed rgba(245,230,66,0.07);
+}
+.lava-drip{
+  position:absolute;top:10px;right:60px;font-size:26px;
+  animation:drip 2.5s ease-in-out infinite;
+}
+@keyframes drip{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(8px) scale(1.05)}}
+.heat-badge{
+  position:absolute;bottom:80px;left:20px;
+  background:var(--neon);color:var(--hitam);
+  font-weight:800;font-size:12px;padding:8px 14px;border-radius:6px;letter-spacing:0.5px;
+  transform:rotate(-5deg);box-shadow:0 4px 20px rgba(245,230,66,0.4);
+}
+
+/* TICKER */
+.ticker{
+  background:var(--neon);padding:12px 0;overflow:hidden;position:relative;
+  border-top:2px solid var(--neon2);border-bottom:2px solid var(--neon2);
+}
+.ticker-inner{
+  display:flex;gap:0;animation:marquee 18s linear infinite;width:max-content;
+}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-item{
+  font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:2px;
+  color:var(--hitam);padding:0 24px;white-space:nowrap;
+}
+.ticker-sep{color:rgba(10,10,10,0.35);padding:0 4px}
+
+/* STATS */
+.stats{
+  background:var(--hitam2);padding:36px 60px;
+  display:flex;border-bottom:1px solid var(--border);
+}
+.stat{flex:1;text-align:center;padding:0 20px;border-right:1px solid var(--border)}
+.stat:last-child{border-right:none}
+.stat-num{
+  font-family:'Bebas Neue',sans-serif;font-size:44px;letter-spacing:1px;
+  color:var(--neon);text-shadow:0 0 20px rgba(245,230,66,0.4);line-height:1;
+}
+.stat-label{font-size:12px;font-weight:600;color:var(--muted);margin-top:4px;letter-spacing:1px;text-transform:uppercase}
+
+/* SECTION */
+section{padding:90px 60px;position:relative;z-index:1}
+.section-eyebrow{font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--neon);margin-bottom:10px}
+.section-title{
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(42px,5vw,68px);letter-spacing:2px;
+  line-height:1;margin-bottom:14px;color:var(--putih);
+}
+.section-title .neon{color:var(--neon)}
+.section-sub{font-size:15px;font-weight:400;color:var(--muted);max-width:480px;line-height:1.7;margin-bottom:52px}
+
+/* SIGNATURE */
+#signature{background:var(--hitam)}
+.sig-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.menu-card{
+  background:var(--hitam2);border-radius:16px;overflow:hidden;
+  border:1px solid rgba(255,255,255,0.06);
+  transition:all .3s;cursor:pointer;position:relative;
+}
+.menu-card:hover{transform:translateY(-6px);border-color:var(--neon);box-shadow:0 0 30px rgba(245,230,66,0.1)}
+.menu-card.featured-card{border-color:rgba(245,230,66,0.3)}
+.menu-thumb{
+  height:170px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+}
+.thumb-emoji{font-size:86px;position:relative;z-index:1;transition:transform .3s;filter:drop-shadow(0 8px 24px rgba(0,0,0,0.5))}
+.menu-card:hover .thumb-emoji{transform:scale(1.12) rotate(-4deg)}
+.thumb-glow{position:absolute;inset:0;border-radius:0}
+.bestseller-tag{
+  position:absolute;top:14px;left:14px;
+  background:var(--neon);color:var(--hitam);
+  font-size:10px;font-weight:800;padding:4px 10px;border-radius:4px;letter-spacing:1px;text-transform:uppercase;
+  z-index:2;
+}
+.menu-body{padding:20px}
+.menu-badge{display:inline-block;font-size:10px;font-weight:700;padding:3px 10px;border-radius:4px;margin-bottom:10px;letter-spacing:0.5px;text-transform:uppercase}
+.badge-hot{background:rgba(230,57,70,0.15);color:var(--merah);border:1px solid rgba(230,57,70,0.2)}
+.badge-viral{background:rgba(245,230,66,0.1);color:var(--neon);border:1px solid rgba(245,230,66,0.2)}
+.badge-new{background:rgba(255,107,26,0.12);color:var(--oranye2);border:1px solid rgba(255,107,26,0.2)}
+.menu-nama{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:1px;margin-bottom:6px;color:#fff}
+.menu-desc{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:16px}
+.menu-footer{display:flex;align-items:center;justify-content:space-between}
+.menu-harga{font-size:22px;font-weight:800;color:var(--neon)}
+.menu-harga span{font-size:12px;font-weight:400;color:var(--muted2)}
+.add-btn{
+  width:38px;height:38px;border-radius:8px;
+  background:var(--neon);color:var(--hitam);font-size:20px;font-weight:800;
+  border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .2s;
+}
+.add-btn:hover{background:#fff;transform:scale(1.1)}
+
+/* ANDALAN */
+#andalan{background:var(--hitam3);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.andalan-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.andalan-card{
+  background:var(--hitam);border:1px solid rgba(255,255,255,0.06);
+  border-radius:14px;padding:22px;display:flex;gap:16px;align-items:center;
+  transition:all .3s;cursor:pointer;
+}
+.andalan-card:hover{background:rgba(245,230,66,0.04);border-color:rgba(245,230,66,0.2);transform:translateX(4px)}
+.andalan-emoji{font-size:48px;flex-shrink:0;filter:drop-shadow(0 4px 12px rgba(0,0,0,0.5))}
+.andalan-nama{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:1px;color:#fff;margin-bottom:4px}
+.andalan-desc{font-size:13px;color:var(--muted);line-height:1.5}
+.andalan-harga{font-size:15px;font-weight:700;color:var(--neon);margin-top:8px}
+
+/* PELENGKAP */
+#pelengkap{background:var(--hitam)}
+.pel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pel-card{
+  background:var(--hitam2);border:1px solid rgba(255,255,255,0.06);
+  border-radius:14px;padding:24px;text-align:center;transition:all .3s;cursor:pointer;
+}
+.pel-card:hover{border-color:rgba(245,230,66,0.2);transform:translateY(-4px)}
+.pel-emoji{font-size:52px;margin-bottom:12px;filter:drop-shadow(0 4px 12px rgba(0,0,0,0.4))}
+.pel-nama{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:1px;color:#fff;margin-bottom:4px}
+.pel-desc{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* MINUMAN */
+#minuman{background:var(--hitam3);border-top:1px solid var(--border)}
+.minum-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.minum-card{
+  background:var(--hitam);border:1px solid rgba(255,255,255,0.06);
+  border-radius:14px;padding:22px;display:flex;align-items:center;gap:14px;transition:all .3s;cursor:pointer;
+}
+.minum-card:hover{border-color:rgba(255,107,26,0.3);transform:translateY(-3px)}
+.minum-emoji{font-size:44px;flex-shrink:0}
+.minum-nama{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:1px;color:#fff;margin-bottom:2px}
+.minum-harga{font-size:14px;font-weight:700;color:var(--oranye2)}
+
+/* PAKET */
+#paket{background:var(--hitam)}
+.paket-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.paket-card{
+  background:var(--hitam2);border:1px solid rgba(255,255,255,0.06);
+  border-radius:16px;padding:32px;text-align:center;position:relative;overflow:hidden;transition:all .3s;
+}
+.paket-card:hover{transform:translateY(-4px)}
+.paket-card.featured{
+  background:var(--hitam3);
+  border:1px solid var(--neon);
+  box-shadow:0 0 40px rgba(245,230,66,0.1);
+}
+.featured-flag{
+  position:absolute;top:0;left:0;right:0;
+  background:var(--neon);color:var(--hitam);
+  font-size:11px;font-weight:800;padding:6px;letter-spacing:2px;text-transform:uppercase;text-align:center;
+}
+.paket-card.featured{padding-top:44px}
+.paket-emoji{font-size:48px;margin-bottom:14px;display:block}
+.paket-nama{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:1px;color:#fff;margin-bottom:4px}
+.paket-sub{font-size:12px;color:var(--muted);margin-bottom:18px;letter-spacing:0.5px}
+.paket-isi{list-style:none;margin-bottom:22px;text-align:left}
+.paket-isi li{font-size:13px;color:rgba(255,255,255,0.6);padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.05);display:flex;align-items:center;gap:8px}
+.paket-isi li::before{content:'✦';color:var(--neon);font-size:10px;flex-shrink:0}
+.paket-card.featured .paket-isi li{color:rgba(255,255,255,0.75)}
+.paket-harga{font-family:'Bebas Neue',sans-serif;font-size:38px;letter-spacing:1px;color:var(--neon);margin-bottom:18px;text-shadow:0 0 20px rgba(245,230,66,0.3)}
+.paket-btn{
+  width:100%;background:rgba(245,230,66,0.1);color:var(--neon);font-weight:700;font-size:13px;
+  padding:13px;border-radius:8px;border:1px solid rgba(245,230,66,0.2);cursor:pointer;font-family:inherit;transition:all .2s;letter-spacing:0.5px;
+}
+.paket-btn:hover{background:var(--neon);color:var(--hitam)}
+.paket-card.featured .paket-btn{background:var(--neon);color:var(--hitam);border-color:var(--neon)}
+.paket-card.featured .paket-btn:hover{background:var(--neon2)}
+
+/* KEUNGGULAN */
+#keunggulan{background:var(--hitam3);border-top:1px solid var(--border)}
+.kng-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.kng-card{
+  background:var(--hitam);border:1px solid rgba(255,255,255,0.06);
+  border-radius:14px;padding:26px 22px;transition:all .3s;
+}
+.kng-card:hover{border-color:rgba(245,230,66,0.2);transform:translateY(-3px)}
+.kng-icon{font-size:40px;margin-bottom:14px;display:block}
+.kng-title{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:1px;color:#fff;margin-bottom:6px}
+.kng-desc{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* CARA ORDER */
+#cara{background:var(--hitam)}
+.cara-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.cara-grid::before{
+  content:'';position:absolute;top:28px;left:calc(12.5%);right:calc(12.5%);height:1px;
+  background:linear-gradient(90deg,transparent,var(--neon),var(--oranye),var(--neon),transparent);
+  opacity:0.3;
+}
+.cara-step{text-align:center;padding:0 16px 30px;position:relative}
+.step-num{
+  width:56px;height:56px;border-radius:12px;
+  background:transparent;border:1px solid var(--neon);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--neon);
+  margin:0 auto 18px;position:relative;z-index:1;
+  box-shadow:0 0 20px rgba(245,230,66,0.15);
+}
+.step-emoji{font-size:26px;margin-bottom:10px}
+.step-title{font-size:14px;font-weight:700;color:#fff;margin-bottom:6px}
+.step-desc{font-size:12.5px;color:var(--muted);line-height:1.6}
+
+/* TESTIMONI */
+#testimoni{background:var(--hitam3);border-top:1px solid var(--border)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.testi-card{
+  background:var(--hitam);border:1px solid rgba(255,255,255,0.07);
+  border-radius:14px;padding:24px;transition:all .3s;
+}
+.testi-card:hover{border-color:rgba(245,230,66,0.2)}
+.testi-stars{color:var(--neon);font-size:14px;margin-bottom:12px;letter-spacing:2px}
+.testi-text{font-size:14px;color:rgba(255,255,255,0.65);line-height:1.7;margin-bottom:16px;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:10px}
+.testi-avatar{
+  width:36px;height:36px;border-radius:8px;
+  background:linear-gradient(135deg,var(--neon),var(--oranye));
+  display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:var(--hitam);flex-shrink:0;
+}
+.testi-name{font-size:13px;font-weight:700;color:#fff}
+.testi-loc{font-size:11px;color:var(--muted)}
+
+/* PACKAGING SECTION */
+#packaging{
+  background:var(--hitam);padding:60px;position:relative;overflow:hidden;
+}
+.pkg-inner{
+  background:var(--hitam2);border:1px solid rgba(245,230,66,0.2);border-radius:20px;
+  padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;
+  box-shadow:0 0 60px rgba(245,230,66,0.05);
+}
+.pkg-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(42px,5vw,64px);letter-spacing:2px;color:#fff;line-height:1;margin-bottom:16px}
+.pkg-title .neon{color:var(--neon);text-shadow:0 0 20px rgba(245,230,66,0.4)}
+.pkg-desc{font-size:15px;color:var(--muted);line-height:1.7;margin-bottom:24px}
+.pkg-tags{display:flex;flex-wrap:wrap;gap:10px}
+.pkg-tag{background:rgba(245,230,66,0.08);border:1px solid rgba(245,230,66,0.15);color:var(--neon);font-size:12px;font-weight:600;padding:6px 14px;border-radius:6px;letter-spacing:0.5px}
+.pkg-visual{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.pkg-box{
+  background:#111;border:2px solid var(--neon);border-radius:16px;padding:28px 36px;text-align:center;
+  box-shadow:0 0 40px rgba(245,230,66,0.15),inset 0 0 40px rgba(245,230,66,0.03);
+  transform:rotate(-2deg);
+}
+.pkg-box-emoji{font-size:52px;display:block;margin-bottom:8px}
+.pkg-box-name{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:3px;color:var(--neon);text-shadow:0 0 15px rgba(245,230,66,0.5)}
+.pkg-warning{background:rgba(230,57,70,0.1);border:1px solid rgba(230,57,70,0.25);border-radius:8px;padding:10px 16px;font-size:13px;font-weight:600;color:var(--merah);text-align:center}
+
+/* CTA */
+#cta{
+  background:var(--hitam2);padding:100px 60px;text-align:center;
+  border-top:1px solid var(--border);position:relative;overflow:hidden;
+}
+.cta-glow{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:700px;height:400px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(245,230,66,0.07),transparent 65%);
+  pointer-events:none;
+}
+#cta h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(54px,7vw,100px);letter-spacing:3px;color:#fff;margin-bottom:14px;line-height:1;position:relative}
+#cta h2 .neon{color:var(--neon);text-shadow:0 0 40px rgba(245,230,66,0.5)}
+#cta p{font-size:17px;color:rgba(255,255,255,0.45);margin-bottom:38px;font-weight:300;position:relative}
+.cta-buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative}
+.wa-btn{
+  display:flex;align-items:center;gap:10px;
+  background:#25D366;color:#fff;font-weight:700;font-size:14px;
+  padding:16px 32px;border-radius:8px;text-decoration:none;transition:all .25s;letter-spacing:0.3px;
+}
+.wa-btn:hover{background:#1da851;transform:translateY(-2px);box-shadow:0 8px 30px rgba(37,211,102,0.3)}
+.gofood-btn{
+  display:flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,0.06);color:#fff;font-weight:700;font-size:14px;
+  padding:16px 32px;border-radius:8px;text-decoration:none;transition:all .25s;
+  border:1px solid rgba(255,255,255,0.12);
+}
+.gofood-btn:hover{border-color:var(--neon);color:var(--neon);transform:translateY(-2px)}
+
+/* FOOTER */
+footer{
+  background:var(--hitam);padding:40px 60px;
+  border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;
+}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:2px;color:var(--neon);text-shadow:0 0 15px rgba(245,230,66,0.3)}
+.footer-info{font-size:13px;color:rgba(255,255,255,0.3);line-height:1.9}
+.footer-credit{font-size:12px;color:rgba(255,255,255,0.2);text-align:right}
+.footer-credit a{color:var(--neon);text-decoration:none}
+
+/* CART FLOAT */
+.cart-float{
+  position:fixed;bottom:28px;right:28px;z-index:200;
+  background:var(--neon);color:var(--hitam);border:none;border-radius:8px;
+  padding:13px 20px;font-size:13px;font-weight:800;cursor:pointer;
+  display:flex;align-items:center;gap:8px;
+  box-shadow:0 4px 24px rgba(245,230,66,0.35);transition:all .25s;font-family:inherit;
+  transform:translateY(100px);opacity:0;letter-spacing:0.3px;
+}
+.cart-float.show{transform:translateY(0);opacity:1}
+.cart-float:hover{background:var(--neon2);transform:translateY(-2px)}
+.cart-num{
+  background:var(--hitam);color:var(--neon);width:22px;height:22px;border-radius:6px;
+  display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;
+}
+
+/* MODAL */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.7);
+  z-index:300;backdrop-filter:blur(6px);display:flex;align-items:flex-end;
+  opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.modal-overlay.show{opacity:1;pointer-events:all}
+.cart-panel{
+  background:var(--hitam2);border-radius:20px 20px 0 0;width:100%;max-height:80vh;overflow-y:auto;
+  padding:28px;transform:translateY(100%);transition:transform .3s;
+  border-top:1px solid var(--border);
+}
+.modal-overlay.show .cart-panel{transform:translateY(0)}
+.cp-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.cp-title{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1px;color:var(--neon)}
+.cp-close{background:none;border:none;font-size:22px;cursor:pointer;color:var(--muted)}
+.cp-item{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.05)}
+.cp-emoji{font-size:34px}
+.cp-info{flex:1}
+.cp-name{font-size:14px;font-weight:600;color:#fff}
+.cp-price{font-size:13px;color:var(--neon);font-weight:600}
+.cp-qty{display:flex;align-items:center;gap:8px}
+.cp-qbtn{width:28px;height:28px;border-radius:6px;background:rgba(255,255,255,0.06);border:none;cursor:pointer;font-size:16px;font-weight:700;color:#fff}
+.cp-total{font-size:24px;font-weight:800;color:var(--neon);margin:18px 0 14px;text-align:right;font-family:'Bebas Neue',sans-serif;letter-spacing:1px}
+.order-btn{
+  width:100%;background:var(--neon);color:var(--hitam);
+  font-weight:800;font-size:15px;padding:16px;
+  border:none;border-radius:8px;cursor:pointer;font-family:inherit;transition:all .2s;letter-spacing:0.3px;
+}
+.order-btn:hover{background:var(--neon2)}
+.empty-cart{text-align:center;padding:40px;color:var(--muted);font-size:14px}
+.empty-cart a{color:var(--neon);font-weight:700;text-decoration:none}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .6s,transform .6s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+/* NOTIF */
+@keyframes notifIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ======= RESPONSIVE ======= */
+@media(max-width:960px){
+  nav{padding:0 20px;height:58px}
+  .nav-links{display:none}
+  section{padding:64px 20px}
+  .hero{padding:80px 20px 40px;min-height:auto}
+  .hero-right{display:none}
+  .hero h1{font-size:clamp(64px,14vw,100px)}
+  .stats{padding:24px 20px;gap:0}
+  .stat-num{font-size:32px}
+  .sig-grid{grid-template-columns:1fr 1fr}
+  .andalan-grid{grid-template-columns:1fr}
+  .pel-grid{grid-template-columns:1fr 1fr}
+  .minum-grid{grid-template-columns:1fr 1fr}
+  .paket-grid{grid-template-columns:1fr}
+  .kng-grid{grid-template-columns:1fr 1fr}
+  .cara-grid{grid-template-columns:1fr 1fr}
+  .cara-grid::before{display:none}
+  .testi-grid{grid-template-columns:1fr}
+  .pkg-inner{grid-template-columns:1fr;gap:28px;padding:28px}
+  #cta{padding:64px 20px}
+  footer{padding:28px 20px}
+  #packaging{padding:20px}
+}
+@media(max-width:520px){
+  .sig-grid{grid-template-columns:1fr}
+  .pel-grid{grid-template-columns:1fr}
+  .minum-grid{grid-template-columns:1fr}
+  .kng-grid{grid-template-columns:1fr}
+  .cara-grid{grid-template-columns:1fr}
+  .hero-actions{flex-direction:column}
+  .btn-primary,.btn-ghost{text-align:center}
+  .stats{flex-direction:column;gap:20px}
+  .stat{border-right:none;border-bottom:1px solid var(--border);padding-bottom:16px}
+  .stat:last-child{border-bottom:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SIOMAY<span> </span>LAVA LAB</div>
+  <ul class="nav-links">
+    <li><a href="#signature">Menu</a></li>
+    <li><a href="#paket">Paket</a></li>
+    <li><a href="#packaging">Packaging</a></li>
+    <li><a href="#testimoni">Review</a></li>
+    <li><a href="#cara">Cara Order</a></li>
+  </ul>
+  <a href="https://wa.me/62812345678?text=Halo%20Siomay%20Lava%20Lab!%20Saya%20mau%20order%20🔥" class="nav-cta" target="_blank">🔥 Order Sekarang</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="fire-ico">🔥</span> SIOMAY LAVA — BUKA SETIAP HARI</div>
+    <h1>
+      <span>SIOMAY</span><br>
+      <span class="neon">LAVA</span><br>
+      <span class="stroke">LAB.</span>
+    </h1>
+    <p class="hero-tagline">
+      <strong>Meledak di mulut, viral di feed.</strong><br>
+      Siomay isi lumer dengan cheese pull yang bikin kamu langsung rekam. Plating estetik. Rasa gila.
+    </p>
+    <div class="hero-actions">
+      <a href="#signature" class="btn-primary">🧀 Lihat Menu</a>
+      <a href="https://wa.me/62812345678?text=Halo%20Siomay%20Lava%20Lab!%20Saya%20mau%20order%20🔥" class="btn-ghost" target="_blank">💬 Order via WA</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="ring1"></div>
+      <div class="ring2"></div>
+      <div class="big-emoji">🥟</div>
+      <div class="orbit">
+        <div class="orbit-item" style="top:2%;left:50%;transform:translateX(-50%)">🧀</div>
+        <div class="orbit-item" style="bottom:2%;left:50%;transform:translateX(-50%)">🌶️</div>
+        <div class="orbit-item" style="left:0;top:50%;transform:translateY(-50%)">🔥</div>
+        <div class="orbit-item" style="right:0;top:50%;transform:translateY(-50%)">✨</div>
+      </div>
+      <div class="lava-drip">🫕</div>
+      <div class="heat-badge">HATI-HATI PANAS 🔥</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">🧀 SIOMAY LAVA MOZZA</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">🌶️ SIOMAY LAVA PEDAS</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">🍖 SIOMAY LAVA BBQ</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">🔥 CHEESE PULL ALERT</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">📦 MIX BOX TERSEDIA</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">🛵 TERSEDIA DI GOFOOD & GRABFOOD</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">🧀 SIOMAY LAVA MOZZA</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">🌶️ SIOMAY LAVA PEDAS</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">🍖 SIOMAY LAVA BBQ</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">🔥 CHEESE PULL ALERT</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">📦 MIX BOX TERSEDIA</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">🛵 TERSEDIA DI GOFOOD & GRABFOOD</span><span class="ticker-sep">·</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="stat-num">1K+</div><div class="stat-label">Pelanggan Puas</div></div>
+  <div class="stat"><div class="stat-num">12</div><div class="stat-label">Menu Varian</div></div>
+  <div class="stat"><div class="stat-num">4.9⭐</div><div class="stat-label">Rating GoFood</div></div>
+  <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Isi Lumer Fresh</div></div>
+</div>
+
+<!-- SIGNATURE -->
+<section id="signature">
+  <div class="section-eyebrow">Signature Menu</div>
+  <div class="section-title">WAJIB <span class="neon">COBA</span></div>
+  <p class="section-sub">Tiga menu signature yang bikin FYP-mu penuh cheese pull. Best seller, wajib ada di setiap order.</p>
+  <div class="sig-grid" id="sigGrid"></div>
+</section>
+
+<!-- ANDALAN -->
+<section id="andalan">
+  <div class="section-eyebrow">Menu Andalan</div>
+  <div class="section-title">UNIK & <span class="neon">VIRAL</span></div>
+  <p class="section-sub">Menu-menu yang bikin pelanggan langsung buka kamera sebelum makan.</p>
+  <div class="andalan-grid" id="andalanGrid"></div>
+</section>
+
+<!-- PELENGKAP -->
+<section id="pelengkap">
+  <div class="section-eyebrow">Pelengkap</div>
+  <div class="section-title">TEMAN <span class="neon">SETIA</span></div>
+  <p class="section-sub">Cocok dimakan bareng siomay, bikin makin kenyang dan puas.</p>
+  <div class="pel-grid" id="pelGrid"></div>
+</section>
+
+<!-- MINUMAN -->
+<section id="minuman">
+  <div class="section-eyebrow">Minuman</div>
+  <div class="section-title">TEMAN <span class="neon">MINUM</span></div>
+  <p class="section-sub">Simple tapi hits. Laku keras, cocok buat semua selera.</p>
+  <div class="minum-grid" id="minumGrid"></div>
+</section>
+
+<!-- PAKET -->
+<section id="paket">
+  <div class="section-eyebrow">Paket Hemat</div>
+  <div class="section-title">HEMAT <span class="neon">BARENG</span></div>
+  <p class="section-sub">Makan bareng teman makin seru dan hemat. Cocok buat nongkrong, staycation, atau sekedar lapar.</p>
+  <div class="paket-grid reveal">
+    <div class="paket-card">
+      <span class="paket-emoji">🥟</span>
+      <div class="paket-nama">Paket Duo</div>
+      <div class="paket-sub">Buat 1–2 orang</div>
+      <ul class="paket-isi">
+        <li>3 pcs Lava Mozza</li>
+        <li>2 pcs Lava Pedas</li>
+        <li>Minuman pilihan</li>
+        <li>Saus ekstra</li>
+      </ul>
+      <div class="paket-harga">Rp 35.000</div>
+      <button class="paket-btn" onclick="orderPaket('Paket Duo','Rp 35.000')">Pesan Sekarang</button>
+    </div>
+    <div class="paket-card featured">
+      <div class="featured-flag">⭐ TERLARIS</div>
+      <span class="paket-emoji">🔥</span>
+      <div class="paket-nama">Paket Lava Box</div>
+      <div class="paket-sub">Buat 2–4 orang</div>
+      <ul class="paket-isi">
+        <li>Siomay Mix Box (5 varian)</li>
+        <li>Batagor Mini</li>
+        <li>Kentang Goreng</li>
+        <li>2 Minuman pilihan</li>
+        <li>Saus lava ekstra</li>
+      </ul>
+      <div class="paket-harga">Rp 55.000</div>
+      <button class="paket-btn" onclick="orderPaket('Paket Lava Box','Rp 55.000')">Pesan Sekarang</button>
+    </div>
+    <div class="paket-card">
+      <span class="paket-emoji">🎉</span>
+      <div class="paket-nama">Paket Geng</div>
+      <div class="paket-sub">Buat 4–6 orang nongkrong</div>
+      <ul class="paket-isi">
+        <li>2x Siomay Mix Box</li>
+        <li>Cireng Isi</li>
+        <li>Kentang Goreng</li>
+        <li>4 Minuman pilihan</li>
+        <li>All saus + topping gratis</li>
+      </ul>
+      <div class="paket-harga">Rp 95.000</div>
+      <button class="paket-btn" onclick="orderPaket('Paket Geng','Rp 95.000')">Pesan Sekarang</button>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGING -->
+<section id="packaging">
+  <div class="pkg-inner reveal">
+    <div>
+      <div class="section-eyebrow">Packaging</div>
+      <div class="pkg-title">BLACK BOX<br><span class="neon">EDITION</span></div>
+      <p class="pkg-desc">Box hitam premium dengan aksen neon kuning. Estetik banget di foto, konten banget di story. Tiap box udah ada label peringatan panas — dijamin bikin followers kamu penasaran.</p>
+      <div class="pkg-tags">
+        <span class="pkg-tag">📦 Box Hitam Premium</span>
+        <span class="pkg-tag">✨ Neon Yellow Branding</span>
+        <span class="pkg-tag">🔥 Label Warning</span>
+        <span class="pkg-tag">📸 Foto-Worthy</span>
+        <span class="pkg-tag">🛵 Aman Buat Delivery</span>
+      </div>
+    </div>
+    <div class="pkg-visual">
+      <div class="pkg-box">
+        <span class="pkg-box-emoji">🥟</span>
+        <div class="pkg-box-name">LAVA LAB</div>
+      </div>
+      <div class="pkg-warning">⚠️ HATI-HATI, ISI PANAS 🔥</div>
+    </div>
+  </div>
+</section>
+
+<!-- KEUNGGULAN -->
+<section id="keunggulan">
+  <div class="section-eyebrow">Kenapa Pilih Kami</div>
+  <div class="section-title">KENAPA INI <span class="neon">MENANG</span></div>
+  <p class="section-sub">Bukan sekadar siomay biasa. Ini siomay yang dirancang untuk viral.</p>
+  <div class="kng-grid">
+    <div class="kng-card reveal">
+      <span class="kng-icon">🧀</span>
+      <div class="kng-title">Cheese Pull Gila</div>
+      <p class="kng-desc">Isian mozzarella meleleh saat dibelah. Satu belahan cukup untuk 3 konten TikTok.</p>
+    </div>
+    <div class="kng-card reveal d1">
+      <span class="kng-icon">📸</span>
+      <div class="kng-title">Visual Kuat</div>
+      <p class="kng-desc">Plating estetik, packaging hitam neon — setiap foto langsung feed-worthy.</p>
+    </div>
+    <div class="kng-card reveal d2">
+      <span class="kng-icon">🛵</span>
+      <div class="kng-title">GoFood & GrabFood</div>
+      <p class="kng-desc">Tersedia di semua platform. Order dari mana saja, tiba dalam kondisi panas.</p>
+    </div>
+    <div class="kng-card reveal d3">
+      <span class="kng-icon">✔️</span>
+      <div class="kng-title">Fokus & Terarah</div>
+      <p class="kng-desc">Menu ringkas tapi kuat. Gak bikin bingung, gampang dipilih, gampang dipesan.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CARA ORDER -->
+<section id="cara">
+  <div class="section-eyebrow">Cara Order</div>
+  <div class="section-title">GAMPANG <span class="neon">BANGET</span></div>
+  <p class="section-sub">4 langkah dan siomay lava kamu sudah dalam perjalanan.</p>
+  <div class="cara-grid reveal">
+    <div class="cara-step">
+      <div class="step-num">1</div>
+      <div class="step-emoji">📱</div>
+      <div class="step-title">Pilih Menu</div>
+      <p class="step-desc">Pilih siomay favorit dari daftar menu atau pilih paket hemat</p>
+    </div>
+    <div class="cara-step">
+      <div class="step-num">2</div>
+      <div class="step-emoji">💬</div>
+      <div class="step-title">Chat atau Order App</div>
+      <p class="step-desc">Order via WA, GoFood, atau GrabFood sesuka kamu</p>
+    </div>
+    <div class="cara-step">
+      <div class="step-num">3</div>
+      <div class="step-emoji">🫕</div>
+      <div class="step-title">Dimasak Fresh</div>
+      <p class="step-desc">Siomay dibuat saat order masuk. Isian lumer dijamin masih panas saat tiba</p>
+    </div>
+    <div class="cara-step">
+      <div class="step-num">4</div>
+      <div class="step-emoji">🎬</div>
+      <div class="step-title">Buka & Rekam!</div>
+      <p class="step-desc">Buka box, rekam cheese pull, tag kami! Siap-siap FYP 🔥</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONI -->
+<section id="testimoni">
+  <div class="section-eyebrow">Kata Mereka</div>
+  <div class="section-title">REVIEW <span class="neon">ASLI</span></div>
+  <p class="section-sub">Sudah ratusan pelanggan ketagihan. Ini kata mereka.</p>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Astaga, cheese pull-nya nyata banget!! Langsung rekam pas buka box, auto viral di story IG. Rasanya juga enak banget, nggak cuma estetiknya doang!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">R</div>
+        <div><div class="testi-name">Rara A.</div><div class="testi-loc">📍 Jakarta</div></div>
+      </div>
+    </div>
+    <div class="testi-card reveal d1">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Lava Pedas-nya level dewa! Saus sambal meleleh di dalem, ngeri tapi enak parah. Pakaging hitamnya keren, beneran foto-worthy!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">F</div>
+        <div><div class="testi-name">Fakhri D.</div><div class="testi-loc">📍 Surabaya</div></div>
+      </div>
+    </div>
+    <div class="testi-card reveal d2">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Mix Box-nya worth it banget! 5 varian langsung bisa dicoba. Semuanya punya isian masing-masing yang enak. Udah jadi langganan tiap weekend nongkrong!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">N</div>
+        <div><div class="testi-name">Nabila K.</div><div class="testi-loc">📍 Bandung</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-glow"></div>
+  <h2>LAPAR?<br><span class="neon">ORDER SEKARANG!</span></h2>
+  <p>Cheese pull menanti. Siomay lumer siap dikirim ke lokasimu. 🔥</p>
+  <div class="cta-buttons">
+    <a href="https://wa.me/62812345678?text=Halo%20Siomay%20Lava%20Lab!%20Saya%20mau%20order%20🔥" class="wa-btn" target="_blank">
+      <span style="font-size:20px">💬</span> Order via WhatsApp
+    </a>
+    <a href="#signature" class="gofood-btn">🍽 Lihat Menu Dulu</a>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="footer-logo">SIOMAY LAVA LAB 🔥</div>
+    <div class="footer-info" style="margin-top:8px">
+      📍 [Lokasi Usaha Kamu]<br>
+      📱 +62 812-3456-78<br>
+      🕐 Buka setiap hari 11.00 – 21.00 WIB
+    </div>
+  </div>
+  <div class="footer-credit">
+    © 2025 Siomay Lava Lab. All rights reserved.<br>
+    Hati-hati, isi panas 🔥
+  </div>
+</footer>
+
+<!-- CART FLOAT -->
+<button class="cart-float" id="cartFloat" onclick="toggleCart()">
+  🛒 Keranjang <span class="cart-num" id="cartNum">0</span>
+</button>
+
+<!-- CART MODAL -->
+<div class="modal-overlay" id="cartModal" onclick="closeCartOutside(event)">
+  <div class="cart-panel">
+    <div class="cp-header">
+      <div class="cp-title">KERANJANG KAMU 🛒</div>
+      <button class="cp-close" onclick="toggleCart()">✕</button>
+    </div>
+    <div id="cartContent"></div>
+  </div>
+</div>
+
+<script>
+const sigData = [
+  {id:1,nama:'Siomay Lava Mozza',desc:'Siomay isi mozzarella meleleh. Belah dua, cheese pull gila langsung viral di feed kamu.',harga:15000,emoji:'🧀',badge:'badge-viral',badgeLabel:'⭐ Best Seller',bg:'#f5e642',bestseller:true},
+  {id:2,nama:'Siomay Lava Pedas',desc:'Isi saus sambal meleleh yang pedas meledak. Hati-hati, bikin nagih dan bikin nangis sekaligus!',harga:16000,emoji:'🌶️',badge:'badge-hot',badgeLabel:'🔥 Favorit Pedas',bg:'#e63946',bestseller:false},
+  {id:3,nama:'Siomay Lava BBQ',desc:'Rasa western kekinian! Isi saus BBQ smoky meleleh. Disukai remaja, cocok buat nongkrong.',harga:16000,emoji:'🍖',badge:'badge-new',badgeLabel:'✨ Trending',bg:'#ff6b1a',bestseller:false},
+];
+
+const andalanData = [
+  {id:4,nama:'Siomay Double Cheese',desc:'Dobel isian keju mozzarella + keju cheddar. Cheese pull berlapis, konten berlapis!',harga:18000,emoji:'🧀'},
+  {id:5,nama:'Siomay Crispy Lava',desc:'Kulit krispy digoreng, isian lumer di dalam. Kontras yang gila antara renyah dan meleleh.',harga:17000,emoji:'✨'},
+  {id:6,nama:'Siomay Mix Box',desc:'Isi 5 varian sekaligus dalam satu box. Cocok buat yang mau coba semua tapi bingung pilih.',harga:30000,emoji:'📦'},
+];
+
+const pelData = [
+  {id:7,nama:'Batagor Mini',desc:'Batagor kecil-kecil krispy, cocok jadi teman siomay lava.',harga:8000,emoji:'🥙'},
+  {id:8,nama:'Kentang Goreng',desc:'Kentang goreng crispy dengan saus cheese ekstra.',harga:10000,emoji:'🍟'},
+  {id:9,nama:'Cireng Isi',desc:'Aci goreng kenyal isi ayam dan keju. Gurih dan mengenyangkan.',harga:9000,emoji:'🟡'},
+];
+
+const minumData = [
+  {id:10,nama:'Bubble Tea',desc:'Pilih rasa favoritmu',harga:15000,emoji:'🧋'},
+  {id:11,nama:'Es Kopi Susu',desc:'Kopi susu segar bikin melek',harga:12000,emoji:'☕'},
+  {id:12,nama:'Teh Lemon',desc:'Segar, asam manis, pas banget',harga:8000,emoji:'🍋'},
+];
+
+const allMenuData = [...sigData,...andalanData,...pelData,...minumData];
+let cart = [];
+
+function renderAll(){
+  // Signature
+  document.getElementById('sigGrid').innerHTML = sigData.map(m=>`
+    <div class="menu-card ${m.bestseller?'featured-card':''} reveal">
+      <div class="menu-thumb" style="background:linear-gradient(140deg,${m.bg}18,${m.bg}30)">
+        ${m.bestseller?'<span class="bestseller-tag">⭐ BEST SELLER</span>':''}
+        <div class="thumb-emoji">${m.emoji}</div>
+      </div>
+      <div class="menu-body">
+        <span class="menu-badge ${m.badge}">${m.badgeLabel}</span>
+        <div class="menu-nama">${m.nama}</div>
+        <div class="menu-desc">${m.desc}</div>
+        <div class="menu-footer">
+          <div class="menu-harga">Rp ${m.harga.toLocaleString('id-ID')}<span>/pcs</span></div>
+          <button class="add-btn" onclick="addToCart(${m.id})">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  // Andalan
+  document.getElementById('andalanGrid').innerHTML = andalanData.map(m=>`
+    <div class="andalan-card reveal" onclick="addToCart(${m.id})">
+      <div class="andalan-emoji">${m.emoji}</div>
+      <div>
+        <div class="andalan-nama">${m.nama}</div>
+        <div class="andalan-desc">${m.desc}</div>
+        <div class="andalan-harga">Rp ${m.harga.toLocaleString('id-ID')} — klik untuk tambah</div>
+      </div>
+    </div>
+  `).join('');
+
+  // Pelengkap
+  document.getElementById('pelGrid').innerHTML = pelData.map(m=>`
+    <div class="pel-card reveal" onclick="addToCart(${m.id})">
+      <div class="pel-emoji">${m.emoji}</div>
+      <div class="pel-nama">${m.nama}</div>
+      <div class="pel-desc">${m.desc}</div>
+      <div style="font-size:16px;font-weight:700;color:var(--neon);margin-top:10px">Rp ${m.harga.toLocaleString('id-ID')}</div>
+    </div>
+  `).join('');
+
+  // Minuman
+  document.getElementById('minumGrid').innerHTML = minumData.map(m=>`
+    <div class="minum-card reveal" onclick="addToCart(${m.id})">
+      <div class="minum-emoji">${m.emoji}</div>
+      <div>
+        <div class="minum-nama">${m.nama}</div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:4px">${m.desc}</div>
+        <div class="minum-harga">Rp ${m.harga.toLocaleString('id-ID')}</div>
+      </div>
+    </div>
+  `).join('');
+
+  initReveal();
+}
+
+function addToCart(id){
+  const item = allMenuData.find(m=>m.id===id);
+  if(!item) return;
+  const exist = cart.find(c=>c.id===id);
+  if(exist) exist.qty++;
+  else cart.push({...item,qty:1});
+  updateCart();
+  showNotif('✅ '+item.nama+' ditambahkan!');
+}
+
+function removeCart(id){cart=cart.filter(c=>c.id!==id);updateCart();}
+function changeQty(id,d){
+  const item=cart.find(c=>c.id===id);
+  if(!item)return;
+  item.qty+=d;
+  if(item.qty<=0)removeCart(id);
+  else updateCart();
+}
+
+function updateCart(){
+  const total=cart.reduce((a,b)=>a+b.qty,0);
+  const totalHarga=cart.reduce((a,b)=>a+b.harga*b.qty,0);
+  document.getElementById('cartNum').textContent=total;
+  const btn=document.getElementById('cartFloat');
+  btn.className='cart-float'+(total>0?' show':'');
+  const content=document.getElementById('cartContent');
+  if(!cart.length){
+    content.innerHTML='<div class="empty-cart">🥟<br><br>Belum ada yang dipilih nih!<br><br><a href="#signature" onclick="toggleCart()">Pilih menu dulu →</a></div>';
+    document.querySelector('.cp-total')?.remove();
+    document.querySelector('.order-btn')?.remove();
+    return;
+  }
+  content.innerHTML=cart.map(c=>`
+    <div class="cp-item">
+      <div class="cp-emoji">${c.emoji}</div>
+      <div class="cp-info">
+        <div class="cp-name">${c.nama}</div>
+        <div class="cp-price">Rp ${(c.harga*c.qty).toLocaleString('id-ID')}</div>
+      </div>
+      <div class="cp-qty">
+        <button class="cp-qbtn" onclick="changeQty(${c.id},-1)">−</button>
+        <span style="font-weight:700;min-width:20px;text-align:center;color:#fff">${c.qty}</span>
+        <button class="cp-qbtn" onclick="changeQty(${c.id},1)">+</button>
+      </div>
+    </div>
+  `).join('')+
+  `<div class="cp-total">TOTAL: Rp ${totalHarga.toLocaleString('id-ID')}</div>
+  <button class="order-btn" onclick="orderViaWA()">💬 Order via WhatsApp</button>`;
+}
+
+function orderViaWA(){
+  let msg='Halo Siomay Lava Lab! 🔥 Saya mau order:\n\n';
+  cart.forEach(c=>msg+=`• ${c.nama} x${c.qty} = Rp ${(c.harga*c.qty).toLocaleString('id-ID')}\n`);
+  msg+=`\nTotal: Rp ${cart.reduce((a,b)=>a+b.harga*b.qty,0).toLocaleString('id-ID')}\n\nMohon konfirmasi ya! 🧀🔥`;
+  window.open('https://wa.me/62812345678?text='+encodeURIComponent(msg),'_blank');
+}
+
+function orderPaket(nama,harga){
+  const msg=`Halo Siomay Lava Lab! 🔥 Saya mau order ${nama} (${harga}). Mohon konfirmasi ya!`;
+  window.open('https://wa.me/62812345678?text='+encodeURIComponent(msg),'_blank');
+}
+
+function toggleCart(){document.getElementById('cartModal').classList.toggle('show')}
+function closeCartOutside(e){if(e.target===document.getElementById('cartModal'))toggleCart()}
+
+function showNotif(msg){
+  const n=document.createElement('div');
+  n.style.cssText='position:fixed;bottom:90px;right:28px;background:var(--neon);color:var(--hitam);padding:11px 18px;border-radius:8px;font-size:13px;font-weight:700;z-index:9999;animation:notifIn .3s ease;letter-spacing:0.3px';
+  n.textContent=msg;document.body.appendChild(n);
+  setTimeout(()=>n.remove(),2200);
+}
+
+function initReveal(){
+  const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')})},{threshold:0.08});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+}
+
+renderAll();
+updateCart();
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}
+  });
+});
+</script>
+</body>
+</html>
